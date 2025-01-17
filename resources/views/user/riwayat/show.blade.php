@@ -63,8 +63,8 @@
 
     <!-- Navigasi Tengah -->
     <div class="nav-center">
-        <a href="#" class="btn btn-outline-light">Home</a>
-        <a href="#" class="btn btn-outline-light">Profil</a>
+        <a href="{{ route('dashboard') }}" class="btn btn-outline-light">Home</a>
+        <a href="{{ route('user.profil.show') }}" class="btn btn-outline-light">Profil</a>
         <a href="{{ route('user.pinjam.index') }}" class="btn btn-outline-light">Pinjam</a>
         <a href="{{ route('user.riwayat.show') }}" class="btn btn-primary active">Riwayat</a>
     </div>

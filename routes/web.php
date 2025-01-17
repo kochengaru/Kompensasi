@@ -88,6 +88,9 @@ Route::middleware(['auth'])->group(function () {
 
 //Riwayat
 Route::get('/riwayat-pemesanan', [LaporanController::class, 'showRiwayat'])->name('user.riwayat.show');
+
+
+Route::get('/user/profile', [UserController::class, 'profile'])->name('user.profil.show');
 /* ---------------------End Pinjam User ---------------------- */
 
 
