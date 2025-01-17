@@ -6,6 +6,8 @@ use App\Models\Laporan;
 use App\Models\User;
 use App\Models\Labor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class LaporanController extends Controller
 {
@@ -72,5 +74,12 @@ class LaporanController extends Controller
     public function show(Laporan $laporan)
     {
         return view('laporan.show', compact('laporan'));
+    }
+
+    public function showRiwayat()
+    {
+        $laporans = Laporan::with('labor')->where('user_id', Auth::id())->get();
+
+        return view('user.riwayat.show', compact('laporans'));
     }
 }

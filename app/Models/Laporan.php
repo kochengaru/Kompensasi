@@ -19,4 +19,5 @@ class Laporan extends Model
     {
         return $this->belongsTo(Labor::class);
     }
+    
 }
