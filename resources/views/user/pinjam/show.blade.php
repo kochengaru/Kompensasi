@@ -134,7 +134,8 @@
 
                     <!-- Tombol Pinjam dan Kembali -->
                     <div class="text-center mt-4">
-                        <a href="#" class="btn btn-primary">Pinjam Ruangan</a>
+                        <a href="{{ route('user.pinjam.create') }}" class="btn btn-primary">Pinjam Ruangan</a>
+
                         <a href="{{ route('user.pinjam.index') }}" class="btn btn-secondary">Kembali</a>
                     </div>
                 </div>

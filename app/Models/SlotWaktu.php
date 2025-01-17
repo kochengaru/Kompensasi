@@ -10,4 +10,10 @@ class SlotWaktu extends Model
     use HasFactory;
 
     protected $fillable = ['start_time', 'end_time', 'is_available'];
+
+    public function jadwalBokings()
+    {
+        return $this->hasMany(JadwalBoking::class);
+    }
+
 }

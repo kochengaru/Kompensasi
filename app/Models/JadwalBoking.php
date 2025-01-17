@@ -24,10 +24,12 @@ class JadwalBoking extends Model
     /**
      * Relasi dengan User
      */
+    
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
+    
 
     /**
      * Relasi dengan Labor

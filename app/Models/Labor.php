@@ -15,4 +15,9 @@ class Labor extends Model
     protected $casts = [
         'facilities' => 'array',
     ];
+    public function jadwalBokings()
+    {
+        return $this->hasMany(JadwalBoking::class);
+    }
+
 }

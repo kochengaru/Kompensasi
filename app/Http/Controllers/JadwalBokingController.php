@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\JadwalBoking;
 use Illuminate\Http\Request;
+use App\Models\Labor;
+use App\Models\SlotWaktu;
+use App\Models\User;
 
 class JadwalBokingController extends Controller
 {
@@ -15,12 +18,10 @@ class JadwalBokingController extends Controller
 
     public function create()
     {
-        // Ambil data yang diperlukan untuk dropdown
-        $users = \App\Models\User::all();
-        $labors = \App\Models\Labor::all();
-        $slotWaktus = \App\Models\SlotWaktu::all();
+        $users = User::all();
+        $labors = Labor::all();
+        $slotWaktus = SlotWaktu::all();
 
-        // Kirim data ke tampilan
         return view('jadwal_boking.create', compact('users', 'labors', 'slotWaktus'));
     }
 
@@ -40,20 +41,19 @@ class JadwalBokingController extends Controller
 
     public function edit($id)
     {
-        $users = \App\Models\User::all(); // Mengambil semua data user
-        $labors = \App\Models\Labor::all(); // Mengambil semua data labor
-        $slotWaktus = \App\Models\SlotWaktu::all(); // Mengambil semua data slot waktu
-        $jadwalBoking = \App\Models\JadwalBoking::findOrFail($id); // Menemukan data jadwal boking berdasarkan id
+        $users = User::all();
+        $labors = Labor::all();
+        $slotWaktus = SlotWaktu::all();
+        $jadwalBoking = JadwalBoking::findOrFail($id);
 
         return view('jadwal_boking.edit', compact('jadwalBoking', 'users', 'labors', 'slotWaktus'));
     }
 
     public function show($id)
     {
-        $jadwal = \App\Models\JadwalBoking::findOrFail($id);
+        $jadwal = JadwalBoking::findOrFail($id);
         return view('jadwal_boking.show', compact('jadwal'));
     }
-
 
     public function update(Request $request, $id)
     {
@@ -71,5 +71,35 @@ class JadwalBokingController extends Controller
         $jadwalBoking = JadwalBoking::findOrFail($id);
         $jadwalBoking->delete();
         return redirect()->route('jadwal_boking.index');
+    }
+
+    // Fungsi untuk User
+    public function createUserBooking()
+    {
+        $labors = Labor::all();
+        $slotWaktus = SlotWaktu::all();
+        return view('user.pinjam.create', compact('labors', 'slotWaktus'));
+    }
+
+    public function storeUserBooking(Request $request)
+    {
+        // Validasi input dari form
+        $request->validate([
+            'labor_id' => 'required|exists:labors,id',
+            'slot_waktu_id' => 'required|exists:slot_waktus,id',
+            'date' => 'required|date|after_or_equal:today',
+        ]);
+
+        // Simpan data ke database
+        JadwalBoking::create([
+            'user_id' => auth()->user()->id, // Ambil ID user yang sedang login
+            'labor_id' => $request->labor_id,
+            'slot_waktu_id' => $request->slot_waktu_id,
+            'date' => $request->date,
+            'status' => 'pending', // Status default
+        ]);
+
+        // Redirect kembali dengan pesan sukses
+        return redirect()->route('user.pinjam.create')->with('success', 'Peminjaman berhasil diajukan. Menunggu persetujuan.');
     }
 }

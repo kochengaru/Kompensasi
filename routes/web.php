@@ -80,6 +80,12 @@ Route::prefix('user/pinjam')->name('user.pinjam.')->group(function () {
 Route::get('/user/pinjam', [LaborController::class, 'showPeminjamanPage'])->name('user.pinjam.index');
 Route::get('/pinjam/{id}', [PinjamController::class, 'show'])->name('user.pinjam.show');
 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/user/pinjam/create', [JadwalBokingController::class, 'createUserBooking'])->name('user.pinjam.create');
+    Route::post('/jadwal-boking', [JadwalBokingController::class, 'storeUserBooking'])->name('jadwal_boking.store');
+
+});
+
 /* ---------------------End Pinjam User ---------------------- */
 
 

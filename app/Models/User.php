@@ -23,6 +23,19 @@ class User extends Authenticatable
         'password',
     ];
 
+    public function isAdmin()
+    {
+        return $this->role === 'admin_labor'; // Sesuaikan dengan struktur database Anda
+    }
+
+    /**
+     * Relasi ke model JadwalBoking
+     */
+    public function jadwalBokings()
+    {
+        return $this->hasMany(JadwalBoking::class, 'user_id');
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *
