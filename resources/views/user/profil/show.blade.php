@@ -3,14 +3,22 @@
 @section('title', 'Profil Saya')
 
 @section('content')
-<div class="mb-20"></div> 
+<div class="mb-20"></div>
 <div class="container mx-auto mt-10 px-4">
     <div class="bg-white shadow-md rounded-lg p-6 max-w-4xl mx-auto border border-gray-200">
         <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
             <!-- Bagian Avatar dan Sapaan -->
             <div class="flex flex-col items-center">
                 <div class="relative">
-                    <img src="{{ asset('storage/images/avatar.png') }}" alt="Avatar" class="h-32 w-32 rounded-full object-cover border border-gray-300 shadow">
+                    @if ($user->profile_picture)
+                        <img src="{{ asset($user->profile_picture) }}"
+                             alt="{{ $user->name }}"
+                             class="h-32 w-32 rounded-full object-cover border border-gray-300 shadow">
+                    @else
+                        <div class="h-32 w-32 flex items-center justify-center bg-gray-200 rounded-full border border-gray-300 shadow">
+                            <span class="text-gray-500 text-sm">Tidak ada foto</span>
+                        </div>
+                    @endif
                 </div>
                 <h2 class="mt-4 text-2xl font-semibold text-gray-800">
                     👋 Hi, {{ $user->name }}!
@@ -23,7 +31,7 @@
                 <div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Status</p>
-                        <p class="font-bold text-gray-800">{{ $user->status ?? 'Mahasiswa' }}</p>
+                        <p class="font-bold text-gray-800">{{ $user->status }}</p>
                     </div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Nama Lengkap</p>
@@ -31,7 +39,7 @@
                     </div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">NIM</p>
-                        <p class="font-bold text-gray-800">{{ $user->nim ?? '6404221355' }}</p>
+                        <p class="font-bold text-gray-800">{{ $user->nim }}</p>
                     </div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Email</p>
@@ -43,19 +51,19 @@
                 <div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Nomor HP</p>
-                        <p class="font-bold text-gray-800">{{ $user->phone ?? '082267120220' }}</p>
+                        <p class="font-bold text-gray-800">{{ $user->phone }}</p>
                     </div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Jurusan</p>
-                        <p class="font-bold text-gray-800">{{ $user->department ?? 'Sistem Informasi' }}</p>
+                        <p class="font-bold text-gray-800">{{ $user->department }}</p>
                     </div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Prodi</p>
-                        <p class="font-bold text-gray-800">{{ $user->program ?? 'KSI' }}</p>
+                        <p class="font-bold text-gray-800">{{ $user->program }}</p>
                     </div>
                     <div class="mb-4">
                         <p class="text-sm text-gray-500 font-medium">Angkatan</p>
-                        <p class="font-bold text-gray-800">{{ $user->year ?? '2022' }}</p>
+                        <p class="font-bold text-gray-800">{{ $user->year }}</p>
                     </div>
                 </div>
             </div>

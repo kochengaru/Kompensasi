@@ -35,7 +35,7 @@
                 <p class="mt-4 text-gray-800"><strong>Informasi Tambahan:</strong></p>
                 <ul class="list-disc list-inside space-y-1 text-gray-600">
                     <li><strong>Kapasitas:</strong> {{ $labor->capacity ?? 'Tidak diketahui' }} orang</li>
-                    <li><strong>Jam Operasional:</strong> {{ $labor->operational_hours ?? 'Tidak tersedia' }}</li>
+                    
                 </ul>
 
                 <!-- Tombol -->

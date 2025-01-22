@@ -29,17 +29,17 @@
           <a href="{{ route('create_admin_labor.create') }}" class="text-gray-700 hover:text-gray-900 font-medium">
             Admin Labor
           </a>
-          <a href="{{ route('user.create') }}" class="text-gray-700 hover:text-gray-900 font-medium">
+          <a href="{{ route('create_user.index') }}" class="text-gray-700 hover:text-gray-900 font-medium">
             User
           </a>
         </div>
 
         <!-- Profile Dropdown -->
         <div class="relative flex items-center">
-          <button 
-            onclick="toggleDropdown()" 
-            aria-haspopup="true" 
-            aria-expanded="false" 
+          <button
+            onclick="toggleDropdown()"
+            aria-haspopup="true"
+            aria-expanded="false"
             class="flex items-center text-gray-700 hover:text-gray-900 font-medium px-4 py-2 rounded-md focus:outline-none"
           >
             Admin
@@ -49,9 +49,9 @@
           </button>
 
           <!-- Dropdown Menu -->
-          <div 
-            id="dropdown" 
-            class="absolute right-0 mt-2 w-48 bg-white border border-gray-100 rounded-md shadow-lg hidden" 
+          <div
+            id="dropdown"
+            class="absolute right-0 mt-2 w-48 bg-white border border-gray-100 rounded-md shadow-lg hidden"
             role="menu"
           >
             <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" role="menuitem">
@@ -59,9 +59,9 @@
             </a>
             <form method="POST" action="{{ route('logout') }}" class="block">
               @csrf
-              <button 
-                type="submit" 
-                class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" 
+              <button
+                type="submit"
+                class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                 onclick="return confirm('Are you sure you want to log out?');"
               >
                 Log Out
@@ -90,37 +90,35 @@
           </tr>
         </thead>
         <tbody>
-          @isset($data)
-            @php
-            $htmlRows = '';
-            foreach ($data as $adminLabor) {
-                $htmlRows .= "
-                    <tr>
-                        <td>{$adminLabor->name}</td>
-                        <td>{$adminLabor->email}</td>
-                        <td class='text-center'>
-                            <div class='d-flex justify-content-center gap-2'>
-                                <a href='".route('create_admin_labor.show', $adminLabor->id)."' class='btn btn-info btn-sm'>Show</a>
-                                <a href='".route('create_admin_labor.edit', $adminLabor->id)."' class='btn btn-warning btn-sm'>Edit</a>
-                                <form action='".route('create_admin_labor.destroy', $adminLabor->id)."' method='POST' onsubmit='return confirm(\"Are you sure you want to delete this admin labor?\");'>
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type='submit' class='btn btn-danger btn-sm'>Delete</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>";
-            }
-            echo $htmlRows;
-            @endphp
-          @else
-            <tr>
-              <td colspan="3" class="text-center">
-                <div class="alert alert-info m-0">No admin labors found.</div>
-              </td>
-            </tr>
-          @endisset
+            @isset($data)
+                @php
+                    $htmlRows = '';
+                    foreach ($data as $adminLabor) {
+                        $htmlRows .= "
+                            <tr>
+                                <td>{$adminLabor->name}</td>
+                                <td>{$adminLabor->email}</td>
+                                <td class='text-center'>
+                                    <div class='d-flex justify-content-center gap-2'>
+                                        <a href='".route('create_admin_labor.show', $adminLabor->id)."' class='btn btn-info btn-sm'>Show</a>
+                                        <a href='".route('create_admin_labor.edit', $adminLabor->id)."' class='btn btn-warning btn-sm'>Edit</a>
+                                        <form action='".route('create_admin_labor.destroy', $adminLabor->id)."' class='btn btn-danger btn-sm'>Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>";
+                    }
+                    echo $htmlRows;
+                @endphp
+            @else
+                <tr>
+                    <td colspan="3" class="text-center">
+                        <div class="alert alert-info m-0">No admin labors found.</div>
+                    </td>
+                </tr>
+            @endisset
         </tbody>
+
       </table>
     </div>
   </div>

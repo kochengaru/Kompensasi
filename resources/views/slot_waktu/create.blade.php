@@ -6,23 +6,24 @@
   <title>Tambah Slot Waktu</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
   <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-lg">
-    <h1 class="text-2xl font-bold text-gray-800 mb-6">Tambah Slot Waktu</h1>
-    <form action="{{ route('slot_waktu.store') }}" method="POST" class="space-y-6">
+    <h1 class="text-2xl font-extrabold text-gray-800 mb-8 text-center">Tambah Slot Waktu</h1>
+    <form action="{{ route('slot_waktu.store') }}" method="POST" class="space-y-8">
       @csrf
+
       <!-- Start Time -->
       <div>
-        <label for="start_time" class="block text-sm font-medium text-gray-700">Start Time</label>
+        <label for="start_time" class="block text-sm font-semibold text-gray-700">Start Time</label>
         <input type="time" id="start_time" name="start_time" required
-               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+               class="mt-2 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
       </div>
 
       <!-- End Time -->
       <div>
-        <label for="end_time" class="block text-sm font-medium text-gray-700">End Time</label>
+        <label for="end_time" class="block text-sm font-semibold text-gray-700">End Time</label>
         <input type="time" id="end_time" name="end_time" required
-               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+               class="mt-2 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
       </div>
 
       <!-- Availability -->
@@ -34,10 +35,10 @@
 
       <!-- Buttons -->
       <div class="flex justify-end space-x-4">
-        <a href="{{ route('slot_waktu.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-medium px-4 py-2 rounded-md">
+        <a href="{{ route('slot_waktu.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-medium px-4 py-2 rounded-lg shadow-md">
           Batal
         </a>
-        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-medium px-4 py-2 rounded-md">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg shadow-md">
           Simpan
         </button>
       </div>

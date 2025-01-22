@@ -14,7 +14,7 @@ class AdminController extends Controller
         return view('admin.admin_login');
     }
 
-
+    
 
 
     public function dashboard()
@@ -54,6 +54,8 @@ class AdminController extends Controller
             return back()->with('error', 'Invalid email or password.');
         }
     }
+
+
 
     public function logout()
     {

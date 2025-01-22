@@ -45,13 +45,13 @@
                             <a class="nav-link active" aria-current="page" href="#">Beranda</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Tentang</a>
+                            <a class="nav-link" href="#tentang">Tentang</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Profil Pengembang</a>
+                            <a class="nav-link" href="#profil">Profil Pengembang</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Kontak</a>
+                            <a class="nav-link" href="#kontak">Kontak</a>
                         </li>
                     </ul>
                 </div>
@@ -88,7 +88,7 @@
                         <div class="carousel-caption">
                             <h1>Manajemen Data Kompensasi Terintegrasi</h1>
                             <p>Pantau dan kelola data kompensasi mahasiswa secara efisien dengan sistem otomatisasi.</p>
-                            <p><a class="btn btn-lg btn-primary" href="#">Pelajari Lebih Lanjut</a></p>
+                            <p><a class="btn btn-lg btn-primary" href="{{ route('login') }}">Pelajari Lebih Lanjut</a></p>
                         </div>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
                         <div class="carousel-caption text-end">
                             <h1>Berikan Pengalaman Terbaik</h1>
                             <p>Sistem kami dirancang untuk memberikan pengalaman yang mudah bagi pengguna.</p>
-                            <p><a class="btn btn-lg btn-primary" href="#">Jelajahi Fitur</a></p>
+                            <p><a class="btn btn-lg btn-primary" href="{{ route('login') }}">Jelajahi Fitur</a></p>
                         </div>
                     </div>
                 </div>
@@ -137,7 +137,7 @@
             <!-- About Section -->
             <div class="container my-5">
                 <div class="row align-items-center">
-                    <div class="col-md-6">
+                    <div id="tentang" class="col-md-6">
                         <h2 class="fw-bold mb-3">Tentang Aplikasi Kompensasi</h2>
                         <div class="text-justify" style="font-family: 'Roboto', Arial, sans-serif; line-height: 1.8; text-align: justify;">
                             <h2 class="fw-bold mb-4" style="text-align: center;"></h2>
@@ -162,7 +162,7 @@
                                 Dengan fitur-fitur ini, aplikasi kompensasi tidak hanya membantu mempermudah pengelolaan laboratorium, tetapi juga memberikan pengalaman yang profesional, efisien, dan terpercaya bagi penggunanya.
                             </p>
                             <p style="text-align: center;">
-                                <a href="#" class="btn btn-primary btn-lg">Pelajari Lebih Lanjut</a>
+                                <a href="{{ route('login') }}" class="btn btn-primary btn-lg">Pelajari Lebih Lanjut</a>
                             </p>
                         </div>
 
@@ -176,7 +176,7 @@
             <hr class="featurette-divider">
 
             <!-- Additional Featurettes -->
-            <div class="container my-5">
+            <div id="profil" class="container my-5">
                 <h2 class="fw-bold text-center mb-4">Profil Pengembang</h2>
                 <p class="text-justify" style="font-family: 'Roboto', Arial, sans-serif; line-height: 1.8; text-align: justify;">
                     Aplikasi ini dikembangkan oleh mahasiswa dalam rangka memenuhi tugas akhir untuk mata kuliah <strong>Pemrograman Web Framework</strong> pada semester 5. Proyek ini digunakan sebagai bahan pembelajaran untuk mahasiswa dalam memahami dan mengimplementasikan konsep-konsep pemrograman web, seperti pengelolaan basis data, manajemen jadwal, dan interaksi pengguna melalui antarmuka yang ramah.
@@ -210,7 +210,7 @@
                         <div class="card border-0 shadow-sm">
                             <img src="/images/developer3.jpg" alt="Nama Pengembang 3" class="card-img-top rounded-circle mx-auto mt-3" style="width: 140px; height: 140px; object-fit: cover;">
                             <div class="card-body">
-                                <h5 class="card-title fw-bold">Agung Romadan</h5>
+                                <h5 class="card-title fw-bold">Agung Romadhan</h5>
                                 <p class="card-text fw-bold fst-italic mb-0">Programer</p>
                             </div>
                         </div>
@@ -218,7 +218,7 @@
                     <!-- Pengembang 4 -->
                     <div class="col-lg-3 col-md-6 mb-4">
                         <div class="card border-0 shadow-sm">
-                            <img src="/images/developer4.jpg" alt="Nama Pengembang 4" class="card-img-top rounded-circle mx-auto mt-3" style="width: 140px; height: 140px; object-fit: cover;">
+                            <img src="/images/sur.jpg" alt="Nama Pengembang 4" class="card-img-top rounded-circle mx-auto mt-3" style="width: 140px; height: 140px; object-fit: cover;">
                             <div class="card-body">
                                 <h5 class="card-title fw-bold">Surya Darma Putra</h5>
                                 <p class="card-text fw-bold fst-italic mb-0">UI/UX Designer</p>
@@ -291,7 +291,7 @@
     <div class="container">
         <!-- Bagian Header -->
         <div class="row">
-            <div class="col-lg-12 text-center mb-4">
+            <div id="kontak" class="col-lg-12 text-center mb-4">
                 <h2 class="fw-bold">Kontak</h2>
             </div>
         </div>

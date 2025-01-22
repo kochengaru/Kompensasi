@@ -91,9 +91,18 @@ class CreateAdminLaborController extends Controller
 
     public function destroy($id)
     {
-        $adminLabor = CreateAdminLabor::findOrFail($id);
+        // Mencari admin labor berdasarkan ID
+        $adminLabor = AdminLabor::find($id);
+
+        // Pastikan data ditemukan
+        if (!$adminLabor) {
+            return redirect()->route('admin-labor.index')->with('error', 'Admin Labor not found.');
+        }
+
+        // Hapus data admin labor
         $adminLabor->delete();
 
-        return redirect()->route('create_admin_labor.index')->with('success', 'Admin labor deleted successfully.');
+        // Redirect ke halaman admin labor dengan pesan sukses
+        return redirect()->route('admin-labor.index')->with('success', 'Admin Labor deleted successfully.');
     }
 }

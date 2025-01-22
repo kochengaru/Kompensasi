@@ -21,6 +21,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'nim',
+        'phone',
+        'department',
+        'program',
+        'year',
+        'status',
+        'profile_picture',
     ];
 
     public function isAdmin()

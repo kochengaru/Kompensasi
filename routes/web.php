@@ -12,7 +12,7 @@ use App\Http\Controllers\SlotWaktuController;
 use App\Http\Controllers\JadwalBokingController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\CreateAdminLaborController;
-
+use App\Http\Controllers\CreateUserController;
 
 /* -------------------- Admin Labor Route ----------------- */
 Route::prefix('adminlabor')->group(function () {
@@ -64,7 +64,16 @@ Route::resource('create_admin_labor', CreateAdminLaborController::class);
 //Route Create Admin Labor
 Route::resource('admin_labor', CreateAdminLaborController::class);
 
+Route::delete('/admin-labor/{id}', [CreateAdminLaborController::class, 'destroy'])->name('create_admin_labor.destroy');
 
+
+
+
+Route::resource('create_users', CreateUserController::class);
+Route::get('users', [CreateUserController::class, 'index'])->name('create_user.index');
+Route::get('users/edit', [CreateUserController::class, 'edit'])->name('create_user.edit');
+Route::get('users/create', [CreateUserController::class, 'create'])->name('create_user.create');
+Route::post('users/store', [CreateUserController::class, 'store'])->name('create_user.store');
 /* -------------------- End Admin Route ----------------- */
 
 

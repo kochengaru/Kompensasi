@@ -65,18 +65,18 @@
 
         <!-- Profile dropdown -->
         <div class="relative ml-3">
-          <div>
-            <button
-              type="button"
-              class="flex rounded-full bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
-              id="user-menu-button"
-              aria-expanded="false"
-              aria-haspopup="true"
-              onclick="toggleDropdown()">
-              <span class="sr-only">Open user menu</span>
-              <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
-            </button>
-          </div>
+            <div>
+                <button
+                  type="button"
+                  class="flex items-center justify-center rounded-full bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
+                  id="user-menu-button"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  onclick="toggleDropdown()">
+                  <span class="sr-only">Open user menu</span>
+                  <i class="fas fa-user-circle text-white text-2xl"></i> <!-- Ikon simbol profil -->
+                </button>
+              </div>
 
           <div
             id="user-menu"
@@ -84,7 +84,6 @@
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="user-menu-button">
-            <a href="#" class="block px-4 py-2 text-sm text-gray-700" role="menuitem">Profil</a>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="block px-4 py-2 text-sm text-gray-700" role="menuitem">
@@ -94,7 +93,7 @@
 
           </div>
         </div>
-      </div>
+        </div>
     </div>
 
     <!-- Mobile Navigation -->

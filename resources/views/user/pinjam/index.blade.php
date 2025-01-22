@@ -28,13 +28,13 @@
               </h3>
               <p class="mt-1 text-sm text-gray-500">{{ $labor->location }}</p>
             </div>
-            <a href="{{ route('user.pinjam.show', ['id' => $labor->id]) }}" class="text-sm font-medium text-indigo-600">Detail</a>
+
           </div>
         </div>
       @endforeach
     </div>
 
-    
+
   </div>
 </div>
 @endsection
