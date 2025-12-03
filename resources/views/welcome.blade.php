@@ -9,7 +9,13 @@
     <title>Fast Kompensasi</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel/">
-    @vite('resources/css/main.css')
+    @vite([
+    'resources/css/app.css',
+    'resources/css/main.css',
+    'resources/js/app.js'
+    
+    ])
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="carousel.css" rel="stylesheet">
